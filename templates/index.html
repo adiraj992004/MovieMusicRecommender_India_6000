@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-md-8 offset-md-2">
+    <div class="card p-4 shadow-sm">
+      <h4 class="card-title">Find recommendations</h4>
+      <form action="/recommend" method="post" class="row g-2">
+        <div class="col-md-3">
+          <select class="form-select" name="kind">
+            <option value="movie">Movie</option>
+            <option value="music">Music</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <input list="titles" name="title" class="form-control" placeholder="Type movie or song name here..." required>
+          <datalist id="titles">
+            {% for t in movie_titles + music_titles %}
+              <option value="{{ t }}"></option>
+            {% endfor %}
+          </datalist>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-primary w-100" type="submit">Get Recommendations</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<h5>Trending Movies</h5>
+<div class="row">
+  {% for m in movies %}
+  <div class="col-md-3">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h6 class="card-title">{{ m.title }}</h6>
+        <p class="card-text"><small class="text-muted">{{ m.language }} • {{ m.year }}</small></p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h5 class="mt-4">Trending Music</h5>
+<div class="row">
+  {% for s in music %}
+  <div class="col-md-3">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h6 class="card-title">{{ s.title }}</h6>
+        <p class="card-text"><small class="text-muted">{{ s.artist if s.get('artist') else '' }} • {{ s.year if s.get('year') else '' }}</small></p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

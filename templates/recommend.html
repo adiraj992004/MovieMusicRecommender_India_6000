@@ -1,0 +1,19 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <h4>Recommendations for "{{ title }}" ({{ kind }})</h4>
+    {% if results %}
+      <div class="list-group">
+        {% for r in results %}
+          <a href="#" class="list-group-item list-group-item-action">{{ r }}</a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-warning">No recommendations found. Try a different title or check spelling.</div>
+    {% endif %}
+    <a href="/" class="btn btn-link mt-3">Back</a>
+  </div>
+</div>
+{% endblock %}
